@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TripMind — Multi-Agent AI Trip Planner</title>
+  <meta name="description" content="AI-powered multi-agent trip planner with real-time reasoning, conflict resolution, and budget optimization for Indian travel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- ── Background ──────────────────────────────────────────────────────── -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="15" stroke="url(#lg1)" stroke-width="2"/>
+          <path d="M8 20 L16 8 L24 20" stroke="url(#lg2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="20" r="3" fill="url(#lg1)"/>
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/>
+            </linearGradient>
+            <linearGradient id="lg2" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">TripMind</span>
+        <span class="logo-badge">AI</span>
+      </div>
+      <nav class="nav-links">
+        <a href="/docs" target="_blank" class="nav-link">API Docs</a>
+        <a href="https://github.com" target="_blank" class="nav-link">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Hero ───────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-tag">
+      <span class="pulse-dot"></span>
+      Multi-Agent Autonomous Reasoning
+    </div>
+    <h1 class="hero-title">
+      Plan Your Trip with<br/>
+      <span class="gradient-text">4 AI Agents Working Together</span>
+    </h1>
+    <p class="hero-sub">
+      Budget · Time · Comfort · Manager agents independently reason, conflict-resolve,
+      and self-correct to give you the optimal trip plan — powered by Gemini AI + live scraping.
+    </p>
+  </section>
+
+  <!-- ── Agent Cards ─────────────────────────────────────────────────────── -->
+  <section class="agents-row">
+    <div class="agent-chip" data-agent="budget">
+      <div class="agent-icon budget-icon">₹</div>
+      <div class="agent-info"><b>Budget Agent</b><span>Minimises cost</span></div>
+    </div>
+    <div class="agent-chip" data-agent="time">
+      <div class="agent-icon time-icon">⚡</div>
+      <div class="agent-info"><b>Time Agent</b><span>Fastest route</span></div>
+    </div>
+    <div class="agent-chip" data-agent="comfort">
+      <div class="agent-icon comfort-icon">✦</div>
+      <div class="agent-info"><b>Comfort Agent</b><span>Premium experience</span></div>
+    </div>
+    <div class="agent-chip" data-agent="manager">
+      <div class="agent-icon manager-icon">⚖</div>
+      <div class="agent-info"><b>Manager Agent</b><span>Resolves conflicts</span></div>
+    </div>
+  </section>
+
+  <!-- ── Form Card ───────────────────────────────────────────────────────── -->
+  <main class="main-container">
+    <div class="card form-card">
+      <div class="card-header">
+        <h2>Plan Your Journey</h2>
+        <p>Fill in your trip details — agents will reason in parallel</p>
+      </div>
+
+      <form id="planForm" autocomplete="off">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="source_city">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+              From
+            </label>
+            <input id="source_city" type="text" placeholder="e.g. Delhi" required />
+          </div>
+
+          <div class="swap-btn-wrap">
+            <button type="button" id="swapBtn" class="swap-btn" title="Swap cities">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+            </button>
+          </div>
+
+          <div class="form-group">
+            <label for="destination_city">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              To
+            </label>
+            <input id="destination_city" type="text" placeholder="e.g. Mumbai" required />
+          </div>
+        </div>
+
+        <div class="form-grid form-grid-3">
+          <div class="form-group">
+            <label for="budget_inr">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Budget (₹ INR)
+            </label>
+            <input id="budget_inr" type="number" min="500" max="500000" placeholder="e.g. 15000" required />
+          </div>
+
+          <div class="form-group">
+            <label for="nights">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              Nights
+            </label>
+            <input id="nights" type="number" min="1" max="30" value="1" required />
+          </div>
+
+          <div class="form-group">
+            <label>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Preference
+            </label>
+            <div class="pref-group" id="prefGroup">
+              <button type="button" class="pref-btn active" data-value="cheap">
+                <span>₹</span> Cheap
+              </button>
+              <button type="button" class="pref-btn" data-value="fast">
+                <span>⚡</span> Fast
+              </button>
+              <button type="button" class="pref-btn" data-value="comfort">
+                <span>✦</span> Comfort
+              </button>
+            </div>
+            <input type="hidden" id="preference" value="cheap" />
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="btn-text">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Launch AI Agents
+          </span>
+          <span class="btn-loading hidden">
+            <span class="spinner"></span>
+            Agents Reasoning…
+          </span>
+        </button>
+      </form>
+    </div>
+
+    <!-- ── Agent Progress ────────────────────────────────────────────────── -->
+    <div id="progressSection" class="hidden">
+      <div class="progress-card">
+        <div class="progress-header">
+          <div class="progress-title">
+            <span class="live-dot"></span>
+            Agent Orchestration Live
+          </div>
+        </div>
+        <div class="agent-progress-list" id="agentProgressList">
+          <div class="agent-progress-item" id="prog-scraper">
+            <div class="ap-icon">🌐</div>
+            <div class="ap-details">
+              <div class="ap-name">Data Scraper</div>
+              <div class="ap-status">Fetching live travel data…</div>
+            </div>
+            <div class="ap-state running">
+              <span class="mini-spinner"></span>
+            </div>
+          </div>
+          <div class="agent-progress-item" id="prog-budget">
+            <div class="ap-icon">₹</div>
+            <div class="ap-details">
+              <div class="ap-name">Budget Agent</div>
+              <div class="ap-status">Minimising cost…</div>
+            </div>
+            <div class="ap-state pending">Waiting</div>
+          </div>
+          <div class="agent-progress-item" id="prog-time">
+            <div class="ap-icon">⚡</div>
+            <div class="ap-details">
+              <div class="ap-name">Time Agent</div>
+              <div class="ap-status">Finding fastest route…</div>
+            </div>
+            <div class="ap-state pending">Waiting</div>
+          </div>
+          <div class="agent-progress-item" id="prog-comfort">
+            <div class="ap-icon">✦</div>
+            <div class="ap-details">
+              <div class="ap-name">Comfort Agent</div>
+              <div class="ap-status">Evaluating comfort…</div>
+            </div>
+            <div class="ap-state pending">Waiting</div>
+          </div>
+          <div class="agent-progress-item" id="prog-manager">
+            <div class="ap-icon">⚖</div>
+            <div class="ap-details">
+              <div class="ap-name">Manager Agent</div>
+              <div class="ap-status">Resolving conflicts…</div>
+            </div>
+            <div class="ap-state pending">Waiting</div>
+          </div>
+          <div class="agent-progress-item" id="prog-validator">
+            <div class="ap-icon">✅</div>
+            <div class="ap-details">
+              <div class="ap-name">Validator</div>
+              <div class="ap-status">Checking constraints…</div>
+            </div>
+            <div class="ap-state pending">Waiting</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Results ───────────────────────────────────────────────────────── -->
+    <div id="resultsSection" class="hidden">
+
+      <!-- Status banner -->
+      <div id="statusBanner" class="status-banner"></div>
+
+      <!-- Final Decision -->
+      <div class="results-grid">
+        <div class="card result-card">
+          <div class="result-card-header">
+            <div class="rch-icon transport-icon-bg">✈</div>
+            <div>
+              <div class="rch-label">Chosen Transport</div>
+              <div class="rch-title" id="res-transport-name">—</div>
+            </div>
+            <div class="rch-badge" id="res-transport-mode">—</div>
+          </div>
+          <div class="result-details">
+            <div class="rd-item"><span>Operator</span><b id="res-operator">—</b></div>
+            <div class="rd-item"><span>Duration</span><b id="res-duration">—</b></div>
+            <div class="rd-item"><span>Departure</span><b id="res-dep">—</b></div>
+            <div class="rd-item"><span>Arrival</span><b id="res-arr">—</b></div>
+            <div class="rd-item"><span>Price</span><b id="res-transport-price" class="price-highlight">—</b></div>
+            <div class="rd-item"><span>Comfort</span><b id="res-transport-comfort">—</b></div>
+          </div>
+        </div>
+
+        <div class="card result-card">
+          <div class="result-card-header">
+            <div class="rch-icon hotel-icon-bg">🏨</div>
+            <div>
+              <div class="rch-label">Chosen Hotel</div>
+              <div class="rch-title" id="res-hotel-name">—</div>
+            </div>
+            <div class="rch-badge stars-badge" id="res-hotel-stars">—</div>
+          </div>
+          <div class="result-details">
+            <div class="rd-item"><span>Hotel</span><b id="res-hotel-full">—</b></div>
+            <div class="rd-item"><span>Nights</span><b id="res-nights">—</b></div>
+            <div class="rd-item"><span>Per Night</span><b id="res-hotel-per-night">—</b></div>
+            <div class="rd-item"><span>Hotel Total</span><b id="res-hotel-total" class="price-highlight">—</b></div>
+            <div class="rd-item"><span>Comfort</span><b id="res-hotel-comfort">—</b></div>
+            <div class="rd-item"><span>Location</span><b id="res-hotel-location">—</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Cost Banner -->
+      <div class="cost-banner">
+        <div class="cb-item">
+          <div class="cb-label">Total Trip Cost</div>
+          <div class="cb-value" id="res-total-cost">—</div>
+        </div>
+        <div class="cb-divider"></div>
+        <div class="cb-item">
+          <div class="cb-label">Budget</div>
+          <div class="cb-value cb-budget" id="res-budget">—</div>
+        </div>
+        <div class="cb-divider"></div>
+        <div class="cb-item">
+          <div class="cb-label">Savings</div>
+          <div class="cb-value cb-savings" id="res-savings">—</div>
+        </div>
+        <div class="cb-divider"></div>
+        <div class="cb-item">
+          <div class="cb-label">Re-Plans</div>
+          <div class="cb-value cb-replan" id="res-replan">—</div>
+        </div>
+      </div>
+
+      <!-- Trade-off Scores -->
+      <div class="card tradeoff-card">
+        <h3 class="section-title">Trade-off Analysis</h3>
+        <div class="tradeoff-grid">
+          <div class="tradeoff-item">
+            <div class="tradeoff-label">Cost Score</div>
+            <div class="tradeoff-bar-wrap">
+              <div class="tradeoff-bar cost-bar" id="bar-cost"></div>
+            </div>
+            <div class="tradeoff-score" id="score-cost">—</div>
+          </div>
+          <div class="tradeoff-item">
+            <div class="tradeoff-label">Time Score</div>
+            <div class="tradeoff-bar-wrap">
+              <div class="tradeoff-bar time-bar" id="bar-time"></div>
+            </div>
+            <div class="tradeoff-score" id="score-time">—</div>
+          </div>
+          <div class="tradeoff-item">
+            <div class="tradeoff-label">Comfort Score</div>
+            <div class="tradeoff-bar-wrap">
+              <div class="tradeoff-bar comfort-bar" id="bar-comfort"></div>
+            </div>
+            <div class="tradeoff-score" id="score-comfort">—</div>
+          </div>
+          <div class="tradeoff-item">
+            <div class="tradeoff-label">Overall Score</div>
+            <div class="tradeoff-bar-wrap">
+              <div class="tradeoff-bar overall-bar" id="bar-overall"></div>
+            </div>
+            <div class="tradeoff-score" id="score-overall">—</div>
+          </div>
+        </div>
+        <div class="tradeoff-summary" id="tradeoff-summary">—</div>
+      </div>
+
+      <!-- Manager Reasoning -->
+      <div class="card reasoning-card">
+        <h3 class="section-title">
+          <span class="section-icon">⚖</span>
+          Manager Agent Reasoning
+        </h3>
+        <div class="reasoning-text" id="res-reasoning">—</div>
+      </div>
+
+      <!-- Conflicts -->
+      <div class="card" id="conflictsCard">
+        <h3 class="section-title">
+          <span class="section-icon">⚡</span>
+          Conflicts Detected &amp; Resolved
+        </h3>
+        <div id="conflicts-list" class="conflicts-list"></div>
+      </div>
+
+      <!-- Agent Proposals -->
+      <div class="card">
+        <h3 class="section-title">
+          <span class="section-icon">🤖</span>
+          All Agent Proposals
+        </h3>
+        <div id="proposals-list" class="proposals-grid"></div>
+      </div>
+
+      <!-- Rejected Options -->
+      <div class="card" id="rejectedCard">
+        <h3 class="section-title">
+          <span class="section-icon">🚫</span>
+          Rejected Options
+        </h3>
+        <div id="rejected-list" class="rejected-list"></div>
+      </div>
+
+      <!-- Validation -->
+      <div class="card">
+        <h3 class="section-title">
+          <span class="section-icon">✅</span>
+          Constraint Validation
+        </h3>
+        <div id="validation-checks" class="validation-grid"></div>
+      </div>
+
+      <!-- Raw JSON Toggle -->
+      <div class="card json-card">
+        <div class="json-header" id="jsonToggle">
+          <h3 class="section-title" style="margin:0">
+            <span class="section-icon">{}</span>
+            Raw JSON Response
+          </h3>
+          <span class="json-toggle-icon">▼</span>
+        </div>
+        <pre id="rawJson" class="json-pre hidden"></pre>
+      </div>
+
+    </div>
+
+    <!-- ── Error ─────────────────────────────────────────────────────────── -->
+    <div id="errorSection" class="hidden">
+      <div class="error-card">
+        <div class="error-icon">⚠</div>
+        <div class="error-title">Planning Failed</div>
+        <div class="error-msg" id="errorMsg">—</div>
+        <button class="retry-btn" onclick="document.getElementById('planForm').dispatchEvent(new Event('reset'))">Try Again</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <p>Built with FastAPI · Gemini AI · 4 Independent Agents · Self-Correction Loop</p>
+    <p class="footer-sub">Production-level Multi-Agent Agentic System</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
